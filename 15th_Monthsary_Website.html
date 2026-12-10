@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>15th Monthsary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson-bg: #B81D24;
+      --crimson-deep: #8F1218;
+      --crimson-ink: #9E141A;
+      --paper: #FAF9F6;
+      --blush: #FDECEC;
+      --blush-pressed: #F7D4D6;
+      --border-light: rgba(250, 249, 246, 0.32);
+      --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--crimson-deep);
+      color: var(--paper);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--crimson-bg);
+      border-left: 1px solid rgba(250, 249, 246, 0.14);
+      border-right: 1px solid rgba(250, 249, 246, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0 0 64px 0;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 300ms var(--ease-crisp), transform 300ms var(--ease-crisp), filter 260ms var(--ease-crisp);
+    }
+
+    .page.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.985);
+    }
+
+    .page.blurred {
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    /* Page 1: Lock Screen */
+    #page-lock {
+      justify-content: space-between;
+      align-items: center;
+      padding: max(20px, env(safe-area-inset-top)) 20px 18px;
+    }
+
+    .polaroid-wrap {
+      position: relative;
+      margin-top: 8px;
+      width: min(216px, 54vw);
+      background: var(--paper);
+      padding: 11px 11px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(143, 18, 24, 0.22);
+      transform: rotate(-1.5deg);
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(1.5deg);
+      width: 96px;
+      height: 22px;
+      background-color: #F7E8E8;
+      border-left: 1px dashed rgba(158, 20, 26, 0.25);
+      border-right: 1px dashed rgba(158, 20, 26, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+      z-index: 2;
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #EFECE6;
+      border: 1px solid rgba(18, 18, 18, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 8px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--crimson-ink);
+    }
+
+    .passcode-area {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .passcode-prompt {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--paper);
+    }
+
+    .passcode-boxes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      width: min(296px, 84vw);
+    }
+
+    .passcode-boxes.shake {
+      animation: shake 320ms var(--ease-crisp);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .code-box {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px solid var(--paper);
+      background: rgba(143, 18, 24, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--paper);
+      transition: background-color 180ms var(--ease-crisp), border-color 180ms var(--ease-crisp), transform 180ms var(--ease-crisp);
+    }
+
+    .code-box.filled {
+      background: rgba(250, 249, 246, 0.16);
+      transform: scale(1.03);
+    }
+
+    .code-box.error {
+      border-color: #FF8A90;
+      background-color: #6B090E;
+      color: #FFD6D8;
+    }
+
+    .error-msg {
+      min-height: 18px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #FFE0E2;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 200ms var(--ease-crisp), transform 200ms var(--ease-crisp);
+    }
+
+    .error-msg.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px 18px;
+      width: min(264px, 76vw);
+      margin-bottom: 4px;
+    }
+
+    .key-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1px solid rgba(158, 20, 26, 0.14);
+      background-color: var(--blush);
+      color: var(--crimson-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.35rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 140ms var(--ease-crisp), background-color 140ms var(--ease-crisp);
+    }
+
+    .key-btn:active {
+      transform: scale(0.91);
+      background-color: var(--blush-pressed);
+    }
+
+    .key-btn:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 2px;
+    }
+
+    .key-btn.symbol {
+      font-size: 1.15rem;
+      background-color: rgba(253, 236, 236, 0.88);
+    }
+
+    /* Page 2: Two Gifts */
+    #page-gifts {
+      padding: max(20px, env(safe-area-inset-top)) 18px 14px;
+    }
+
+    .gifts-header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .gifts-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .gifts-header p {
+      margin-top: 4px;
+      font-size: 0.875rem;
+      color: rgba(250, 249, 246, 0.84);
+    }
+
+    .playground {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    /* 1st Gift: Largest element */
+    .gift-letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      height: 60%;
+      max-height: 360px;
+      background-color: var(--paper);
+      color: var(--crimson-ink);
+      border: 1px solid rgba(143, 18, 24, 0.25);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 220ms var(--ease-crisp), background-color 220ms var(--ease-crisp);
+      z-index: 2;
+    }
+
+    .gift-letter::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(158, 20, 26, 0.22);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .gift-letter:active {
+      transform: translate(-50%, -50%) scale(0.97);
+      background-color: var(--blush);
+    }
+
+    .gift-letter:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 3px;
+    }
+
+    .letter-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      color: var(--crimson-ink);
+    }
+
+    .letter-sub {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(158, 20, 26, 0.72);
+    }
+
+    /* 2nd Gift: Roaming clickable gift */
+    .gift-roamer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background-color: var(--blush);
+      border: 1px solid rgba(143, 18, 24, 0.28);
+      color: var(--crimson-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      will-change: transform;
+      z-index: 3;
+      transition: background-color 180ms var(--ease-crisp);
+    }
+
+    .gift-roamer:active {
+      background-color: var(--blush-pressed);
+    }
+
+    .gift-roamer:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 2px;
+    }
+
+    .gift-roamer span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      max-width: 430px;
+      margin: 0 auto;
+      background: rgba(94, 10, 14, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 88px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms var(--ease-crisp);
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      background: #FFFFFF;
+      color: #18181B;
+      border: 1px solid rgba(158, 20, 26, 0.18);
+      border-radius: 16px;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 280ms var(--ease-crisp);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* 1st Gift Letter Modal */
+    .letter-modal-card {
+      padding: 24px 22px;
+      max-height: 72dvh;
+      overflow-y: auto;
+      background-color: var(--paper);
+    }
+
+    .letter-modal-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--crimson-ink);
+      margin-bottom: 10px;
+    }
+
+    .letter-modal-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--crimson-ink);
+      margin-bottom: 14px;
+    }
+
+    .letter-modal-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: #27272A;
+      white-space: pre-line;
+    }
+
+    .letter-modal-sign {
+      margin-top: 18px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--crimson-ink);
+    }
+
+    /* 2nd Gift Rectangular White Box */
+    .secret-modal-card {
+      padding: 32px 24px;
+      border-radius: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .secret-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #18181B;
+      letter-spacing: -0.015em;
+    }
+
+    .secret-link {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background-color: var(--crimson-bg);
+      color: var(--paper);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--crimson-deep);
+      transition: transform 160ms var(--ease-crisp), background-color 160ms var(--ease-crisp);
+    }
+
+    .secret-link:active {
+      transform: scale(0.96);
+      background-color: var(--crimson-deep);
+    }
+
+    /* Bottom Close Button when either gift modal is open */
+    .modal-close-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px);
+      width: calc(100% - 36px);
+      max-width: 394px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: var(--paper);
+      color: var(--crimson-ink);
+      border: 1px solid rgba(143, 18, 24, 0.25);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms var(--ease-crisp), transform 240ms var(--ease-crisp), background-color 160ms var(--ease-crisp);
+      z-index: 60;
+    }
+
+    .modal-close-bar.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .modal-close-bar:active {
+      background-color: var(--blush);
+      transform: translate(-50%, 0) scale(0.98);
+    }
+
+    /* YouTube Morphing Popup -> Docked Bottom Player */
+    .yt-player-card {
+      position: fixed;
+      left: 50%;
+      z-index: 30;
+      background-color: #161112;
+      color: var(--paper);
+      border: 1px solid rgba(250, 249, 246, 0.22);
+      overflow: hidden;
+      transition:
+        top 340ms var(--ease-crisp),
+        bottom 340ms var(--ease-crisp),
+        width 340ms var(--ease-crisp),
+        height 340ms var(--ease-crisp),
+        border-radius 340ms var(--ease-crisp),
+        transform 340ms var(--ease-crisp),
+        filter 260ms var(--ease-crisp);
+    }
+
+    .yt-player-card.popup {
+      top: 50%;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+      width: min(296px, 82vw);
+      height: 238px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .yt-player-card.docked {
+      top: auto;
+      bottom: 0;
+      transform: translate(-50%, 0);
+      width: 100%;
+      max-width: 430px;
+      height: 64px;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      border-top: 1px solid rgba(250, 249, 246, 0.22);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 0 14px;
+      gap: 12px;
+    }
+
+    .yt-player-card.blurred {
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .yt-thumb-box {
+      position: relative;
+      background-color: #271D1E;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: width 340ms var(--ease-crisp), height 340ms var(--ease-crisp), border-radius 340ms var(--ease-crisp);
+    }
+
+    .yt-player-card.popup .yt-thumb-box {
+      width: 100%;
+      height: 166px;
+      border-radius: 0;
+    }
+
+    .yt-player-card.docked .yt-thumb-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 249, 246, 0.16);
+    }
+
+    .yt-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .yt-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .yt-player-card.popup .yt-meta {
+      padding: 10px 14px;
+    }
+
+    .yt-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--paper);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6875rem;
+      color: rgba(250, 249, 246, 0.68);
+      margin-top: 2px;
+    }
+
+    .yt-control-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: rgba(250, 249, 246, 0.1);
+      border: 1px solid rgba(250, 249, 246, 0.22);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-crisp), transform 140ms var(--ease-crisp);
+    }
+
+    .yt-player-card.popup .yt-control-btn {
+      display: none;
+    }
+
+    .yt-control-btn:active {
+      transform: scale(0.92);
+      background-color: rgba(250, 249, 246, 0.2);
+    }
+
+    .yt-hidden-frame {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Page 1: Passcode Lock Screen -->
+    <section id="page-lock" class="page" aria-label="Passcode Lock Screen">
+      <div class="polaroid-wrap">
+        <div class="washi-tape" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#B81D24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#B81D24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#B81D24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#B81D24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="polaroid-photo" id="polaroid-photo-slot"></div>
+        <p class="polaroid-caption" id="polaroid-caption"></p>
+      </div>
+
+      <div class="passcode-area">
+        <p class="passcode-prompt">Enter passcode</p>
+        <div class="passcode-boxes" id="passcode-boxes" role="status" aria-label="6 digit passcode entry">
+          <div class="code-box"></div>
+          <div class="code-box"></div>
+          <div class="code-box"></div>
+          <div class="code-box"></div>
+          <div class="code-box"></div>
+          <div class="code-box"></div>
+        </div>
+        <p class="error-msg" id="error-msg">Incorrect passcode. Try again.</p>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn symbol" data-key="*" aria-label="Clear">*</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn symbol" data-key="#" aria-label="Backspace">#</button>
+      </div>
+    </section>
+
+    <!-- Page 2: Two Gifts Selection -->
+    <section id="page-gifts" class="page hidden" aria-label="Monthsary Gifts">
+      <header class="gifts-header">
+        <h1>Happy 15th Monthsary</h1>
+        <p>Pick a gift</p>
+      </header>
+
+      <div class="playground" id="playground">
+        <!-- 1st Gift: Largest gift labeled L E T T E R -->
+        <button type="button" class="gift-letter" id="gift-letter-btn">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span class="letter-label">L E T T E R</span>
+          <span class="letter-sub">Tap to read</span>
+        </button>
+
+        <!-- 2nd Gift: Moving gift -->
+        <button type="button" class="gift-roamer" id="gift-roamer-btn" aria-label="Second gift">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="4" rx="1"/>
+            <path d="M12 8v13"/>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+          </svg>
+          <span>GIFT 2</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1st Gift Modal -->
+  <div class="modal-backdrop" id="modal-letter" role="dialog" aria-modal="true" aria-labelledby="letter-modal-heading">
+    <article class="modal-card letter-modal-card">
+      <p class="letter-modal-date" id="letter-date"></p>
+      <h2 class="letter-modal-title" id="letter-modal-heading"></h2>
+      <div class="letter-modal-body" id="letter-body"></div>
+      <p class="letter-modal-sign" id="letter-sign"></p>
+    </article>
+  </div>
+
+  <!-- 2nd Gift Modal -->
+  <div class="modal-backdrop" id="modal-secret" role="dialog" aria-modal="true" aria-labelledby="secret-modal-heading">
+    <div class="modal-card secret-modal-card">
+      <p class="secret-title" id="secret-modal-heading">for YOUR 👀 only 😼</p>
+      <a class="secret-link" id="secret-link" href="https://example.com/placeholder" target="_blank" rel="noopener">Sure, honey 🫦</a>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Close Button for Active Gift Modal -->
+  <button type="button" class="modal-close-bar" id="modal-close-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"/>
+    </svg>
+    <span>Back to gifts</span>
+  </button>
+
+  <!-- Autoplay YouTube Popup -> Docked Bottom Player -->
+  <aside class="yt-player-card popup" id="yt-card" aria-label="Music player">
+    <div class="yt-thumb-box">
+      <img id="yt-thumb" alt="Track preview">
+    </div>
+    <div class="yt-meta">
+      <p class="yt-title" id="yt-title"></p>
+      <p class="yt-status" id="yt-status">Playing track...</p>
+    </div>
+    <button type="button" class="yt-control-btn" id="yt-toggle-btn" aria-label="Play or pause music">
+      <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </svg>
+      <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <polygon points="6 4 20 12 6 20 6 4"/>
+      </svg>
+    </button>
+  </aside>
+
+  <div class="yt-hidden-frame">
+    <div id="yt-iframe-target"></div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      passcode: "091125",
+      youtubeVideoId: "2Vv-BfVoq4g",
+      trackTitle: "Our Song — 15th Monthsary",
+      polaroidImageUrl: "",
+      polaroidCaption: "15 months with you",
+      letterDate: "15 MONTHS TOGETHER",
+      letterHeading: "My Love,",
+      letterBody: `Happy 15th monthsary, baby. Every month with you still feels like my favorite part of the year.\n\nThank you for your patience, your laugh, and the quiet comfort of having you by my side. Here is to many more months and memories ahead.\n\n(Replace this placeholder text inside CONFIG.letterBody with your own letter.)`,
+      letterSignature: "Always yours",
+      secondGiftUrl: "https://example.com/placeholder"
+    };
+
+    // Hydrate editable content
+    document.getElementById("polaroid-caption").textContent = CONFIG.polaroidCaption;
+    document.getElementById("letter-date").textContent = CONFIG.letterDate;
+    document.getElementById("letter-modal-heading").textContent = CONFIG.letterHeading;
+    document.getElementById("letter-body").textContent = CONFIG.letterBody;
+    document.getElementById("letter-sign").textContent = CONFIG.letterSignature;
+    document.getElementById("secret-link").href = CONFIG.secondGiftUrl;
+    document.getElementById("yt-title").textContent = CONFIG.trackTitle;
+
+    const thumbImg = document.getElementById("yt-thumb");
+    thumbImg.src = `https://img.youtube.com/vi/${CONFIG.youtubeVideoId}/hqdefault.jpg`;
+    thumbImg.onerror = () => {
+      thumbImg.src = "https://placehold.co/320x180/8F1218/FAF9F6?text=15th+Monthsary";
+    };
+
+    const photoSlot = document.getElementById("polaroid-photo-slot");
+    if (CONFIG.polaroidImageUrl) {
+      const img = document.createElement("img");
+      img.src = CONFIG.polaroidImageUrl;
+      img.alt = CONFIG.polaroidCaption;
+      img.onerror = renderDefaultPolaroidArt;
+      photoSlot.appendChild(img);
+    } else {
+      renderDefaultPolaroidArt();
+    }
+
+    function renderDefaultPolaroidArt() {
+      photoSlot.innerHTML = `
+        <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Couple illustration placeholder">
+          <rect width="200" height="200" fill="#F4ECE8"/>
+          <circle cx="100" cy="84" r="44" fill="#FDECEC" stroke="#B81D24" stroke-width="1.5"/>
+          <path d="M100 103C100 103 76 88.5 76 73.5C76 66.5 81.5 61 88.5 61C93 61 97.2 63.3 100 67C102.8 63.3 107 61 111.5 61C118.5 61 124 66.5 124 73.5C124 88.5 100 103 100 103Z" fill="#B81D24"/>
+          <text x="100" y="156" text-anchor="middle" fill="#9E141A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">YOUR PHOTO HERE</text>
+        </svg>
+      `;
+    }
+
+    // YouTube IFrame API setup & 3-second morph to bottom docked player
+    let ytPlayer = null;
+    let isPlaying = false;
+    let hasUnmutedOnGesture = false;
+
+    const ytCard = document.getElementById("yt-card");
+    const ytStatus = document.getElementById("yt-status");
+    const ytToggleBtn = document.getElementById("yt-toggle-btn");
+    const iconPause = document.getElementById("icon-pause");
+    const iconPlay = document.getElementById("icon-play");
+
+    setTimeout(() => {
+      ytCard.classList.remove("popup");
+      ytCard.classList.add("docked");
+    }, 3000);
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("yt-iframe-target", {
+        videoId: CONFIG.youtubeVideoId,
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: CONFIG.youtubeVideoId,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: (event) => {
+            event.target.mute();
+            event.target.playVideo();
+            updatePlayState(true);
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.ENDED) {
+              ytPlayer.playVideo();
+            }
+            updatePlayState(event.data === YT.PlayerState.PLAYING);
+          }
+        }
+      });
+    };
+
+    function updatePlayState(playing) {
+      isPlaying = playing;
+      iconPause.style.display = playing ? "block" : "none";
+      iconPlay.style.display = playing ? "none" : "block";
+      ytStatus.textContent = playing
+        ? (hasUnmutedOnGesture ? "Playing • Looped" : "Tap anywhere for sound")
+        : "Paused";
+    }
+
+    function unlockAudioOnFirstTap() {
+      if (hasUnmutedOnGesture || !ytPlayer || typeof ytPlayer.unMute !== "function") return;
+      hasUnmutedOnGesture = true;
+      ytPlayer.unMute();
+      ytPlayer.setVolume(85);
+      ytPlayer.playVideo();
+      updatePlayState(true);
+    }
+
+    document.addEventListener("pointerdown", unlockAudioOnFirstTap, { passive: true });
+
+    ytToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!ytPlayer) return;
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.unMute();
+        hasUnmutedOnGesture = true;
+        ytPlayer.playVideo();
+      }
+    });
+
+    // Page 1: 6-Digit Passcode Logic
+    let enteredCode = "";
+    let isLockedOut = false;
+
+    const boxesContainer = document.getElementById("passcode-boxes");
+    const codeBoxes = Array.from(boxesContainer.querySelectorAll(".code-box"));
+    const errorMsg = document.getElementById("error-msg");
+    const pageLock = document.getElementById("page-lock");
+    const pageGifts = document.getElementById("page-gifts");
+
+    function renderPasscodeBoxes() {
+      codeBoxes.forEach((box, idx) => {
+        if (idx < enteredCode.length) {
+          box.textContent = "*";
+          box.classList.add("filled");
+        } else {
+          box.textContent = "";
+          box.classList.remove("filled");
+        }
+      });
+    }
+
+    function handleDigitInput(key) {
+      if (isLockedOut) return;
+
+      if (key === "*") {
+        enteredCode = "";
+        errorMsg.classList.remove("visible");
+        renderPasscodeBoxes();
+        return;
+      }
+
+      if (key === "#") {
+        enteredCode = enteredCode.slice(0, -1);
+        errorMsg.classList.remove("visible");
+        renderPasscodeBoxes();
+        return;
+      }
+
+      if (enteredCode.length >= 6) return;
+
+      enteredCode += key;
+      renderPasscodeBoxes();
+
+      if (enteredCode.length === 6) {
+        verifyPasscode();
+      }
+    }
+
+    function verifyPasscode() {
+      if (enteredCode === CONFIG.passcode) {
+        pageLock.classList.add("hidden");
+        pageGifts.classList.remove("hidden");
+        requestAnimationFrame(initRoamer);
+        return;
+      }
+
+      isLockedOut = true;
+      boxesContainer.classList.add("shake");
+      codeBoxes.forEach((box) => box.classList.add("error"));
+      errorMsg.classList.add("visible");
+
+      setTimeout(() => {
+        boxesContainer.classList.remove("shake");
+        codeBoxes.forEach((box) => box.classList.remove("error"));
+        enteredCode = "";
+        renderPasscodeBoxes();
+        isLockedOut = false;
+      }, 650);
+    }
+
+    document.getElementById("keypad").addEventListener("click", (e) => {
+      const btn = e.target.closest(".key-btn");
+      if (!btn) return;
+      handleDigitInput(btn.dataset.key);
+    });
+
+    // Page 2: Two Gifts & Boundary-Aware Roaming 2nd Gift
+    const playground = document.getElementById("playground");
+    const giftLetterBtn = document.getElementById("gift-letter-btn");
+    const giftRoamerBtn = document.getElementById("gift-roamer-btn");
+    const modalLetter = document.getElementById("modal-letter");
+    const modalSecret = document.getElementById("modal-secret");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+
+    let roamerState = {
+      x: 12,
+      y: 12,
+      vx: 1.35,
+      vy: 1.15,
+      running: false,
+      paused: false
+    };
+
+    function initRoamer() {
+      if (roamerState.running) return;
+      roamerState.running = true;
+      roamerState.x = 12;
+      roamerState.y = 10;
+      requestAnimationFrame(stepRoamer);
+    }
+
+    function stepRoamer() {
+      if (!roamerState.paused) {
+        const playRect = playground.getBoundingClientRect();
+        const letterRect = giftLetterBtn.getBoundingClientRect();
+        const roamerW = giftRoamerBtn.offsetWidth;
+        const roamerH = giftRoamerBtn.offsetHeight;
+
+        const maxX = Math.max(0, playRect.width - roamerW);
+        const maxY = Math.max(0, playRect.height - roamerH);
+
+        // Obstacle rectangle relative to playground with 8px safety margin
+        const pad = 8;
+        const obs = {
+          left: letterRect.left - playRect.left - pad,
+          right: letterRect.right - playRect.left + pad,
+          top: letterRect.top - playRect.top - pad,
+          bottom: letterRect.bottom - playRect.top + pad
+        };
+
+        let nextX = roamerState.x + roamerState.vx;
+        let nextY = roamerState.y + roamerState.vy;
+
+        if (nextX <= 0) {
+          nextX = 0;
+          roamerState.vx = Math.abs(roamerState.vx);
+        } else if (nextX >= maxX) {
+          nextX = maxX;
+          roamerState.vx = -Math.abs(roamerState.vx);
+        }
+
+        if (nextY <= 0) {
+          nextY = 0;
+          roamerState.vy = Math.abs(roamerState.vy);
+        } else if (nextY >= maxY) {
+          nextY = maxY;
+          roamerState.vy = -Math.abs(roamerState.vy);
+        }
+
+        // Check collision against 1st Gift bounding box
+        const overlapsX = nextX + roamerW > obs.left && nextX < obs.right;
+        const overlapsY = nextY + roamerH > obs.top && nextY < obs.bottom;
+
+        if (overlapsX && overlapsY) {
+          const overlapLeft = (nextX + roamerW) - obs.left;
+          const overlapRight = obs.right - nextX;
+          const overlapTop = (nextY + roamerH) - obs.top;
+          const overlapBottom = obs.bottom - nextY;
+          const minOverlap = Math.min(overlapLeft, overlapRight, overlapTop, overlapBottom);
+
+          if (minOverlap === overlapLeft) {
+            nextX = obs.left - roamerW;
+            roamerState.vx = -Math.abs(roamerState.vx);
+          } else if (minOverlap === overlapRight) {
+            nextX = obs.right;
+            roamerState.vx = Math.abs(roamerState.vx);
+          } else if (minOverlap === overlapTop) {
+            nextY = obs.top - roamerH;
+            roamerState.vy = -Math.abs(roamerState.vy);
+          } else {
+            nextY = obs.bottom;
+            roamerState.vy = Math.abs(roamerState.vy);
+          }
+        }
+
+        roamerState.x = Math.max(0, Math.min(maxX, nextX));
+        roamerState.y = Math.max(0, Math.min(maxY, nextY));
+        giftRoamerBtn.style.transform = `translate3d(${roamerState.x}px, ${roamerState.y}px, 0)`;
+      }
+
+      requestAnimationFrame(stepRoamer);
+    }
+
+    function openGiftModal(modalEl) {
+      roamerState.paused = true;
+      pageGifts.classList.add("blurred");
+      ytCard.classList.add("blurred");
+      modalEl.classList.add("open");
+      modalCloseBtn.classList.add("visible");
+    }
+
+    function closeGiftModals() {
+      modalLetter.classList.remove("open");
+      modalSecret.classList.remove("open");
+      modalCloseBtn.classList.remove("visible");
+      pageGifts.classList.remove("blurred");
+      ytCard.classList.remove("blurred");
+      roamerState.paused = false;
+    }
+
+    giftLetterBtn.addEventListener("click", () => openGiftModal(modalLetter));
+    giftRoamerBtn.addEventListener("click", () => openGiftModal(modalSecret));
+    modalCloseBtn.addEventListener("click", closeGiftModals);
+  </script>
+</body>
+</html>
