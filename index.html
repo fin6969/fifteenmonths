@@ -52,7 +52,7 @@
 
     .page {
       position: absolute;
-      inset: 0 0 64px 0;
+      inset: 0;
       display: flex;
       flex-direction: column;
       transition: opacity 300ms var(--ease-crisp), transform 300ms var(--ease-crisp), filter 260ms var(--ease-crisp);
@@ -72,13 +72,13 @@
     #page-lock {
       justify-content: space-between;
       align-items: center;
-      padding: max(20px, env(safe-area-inset-top)) 20px 18px;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
     }
 
     .polaroid-wrap {
       position: relative;
       margin-top: 8px;
-      width: min(216px, 54vw);
+      width: min(228px, 56vw);
       background: var(--paper);
       padding: 11px 11px 12px;
       border-radius: 4px;
@@ -209,9 +209,9 @@
     .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 11px 18px;
-      width: min(264px, 76vw);
-      margin-bottom: 4px;
+      gap: 12px 18px;
+      width: min(272px, 78vw);
+      margin-bottom: 6px;
     }
 
     .key-btn {
@@ -248,7 +248,7 @@
     }
 
     #page-gifts {
-      padding: max(20px, env(safe-area-inset-top)) 18px 14px;
+      padding: max(24px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
     }
 
     .gifts-header {
@@ -411,7 +411,7 @@
 
     .letter-modal-card {
       padding: 24px 22px;
-      max-height: 72dvh;
+      max-height: 75dvh;
       overflow-y: auto;
       background-color: var(--paper);
     }
@@ -486,7 +486,7 @@
     .modal-close-bar {
       position: fixed;
       left: 50%;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(16px, env(safe-area-inset-bottom));
       transform: translate(-50%, 20px);
       width: calc(100% - 36px);
       max-width: 394px;
@@ -520,102 +520,16 @@
       transform: translate(-50%, 0) scale(0.98);
     }
 
-    /* Docked Bottom Player (No blocking popup) */
-    .yt-player-card {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 0);
-      width: 100%;
-      max-width: 430px;
-      height: 64px;
-      z-index: 30;
-      background-color: #161112;
-      color: var(--paper);
-      border-top: 1px solid rgba(250, 249, 246, 0.22);
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      padding: 0 14px;
-      gap: 12px;
-      transition: filter 260ms var(--ease-crisp);
-    }
-
-    .yt-player-card.blurred {
-      filter: blur(10px);
-      pointer-events: none;
-    }
-
-    .yt-thumb-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      border: 1px solid rgba(250, 249, 246, 0.16);
-      background-color: #271D1E;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .yt-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .yt-meta {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .yt-title {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--paper);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .yt-status {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6875rem;
-      color: rgba(250, 249, 246, 0.68);
-      margin-top: 2px;
-    }
-
-    .yt-control-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background-color: rgba(250, 249, 246, 0.1);
-      border: 1px solid rgba(250, 249, 246, 0.22);
-      color: var(--paper);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 160ms var(--ease-crisp), transform 140ms var(--ease-crisp);
-    }
-
-    .yt-control-btn:active {
-      transform: scale(0.92);
-      background-color: rgba(250, 249, 246, 0.2);
-    }
-
     .yt-hidden-frame {
       position: fixed;
-      width: 2px;
-      height: 2px;
-      opacity: 0.001;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
       pointer-events: none;
       bottom: 0;
       left: 0;
-      z-index: -1;
+      z-index: -10;
+      overflow: hidden;
     }
   </style>
 </head>
@@ -714,26 +628,7 @@
     <span>Back to gifts</span>
   </button>
 
-  <aside class="yt-player-card" id="yt-card" aria-label="Music player">
-    <div class="yt-thumb-box">
-      <img id="yt-thumb" alt="Track preview">
-    </div>
-    <div class="yt-meta">
-      <p class="yt-title" id="yt-title"></p>
-      <p class="yt-status" id="yt-status">Tap anywhere to play</p>
-    </div>
-    <button type="button" class="yt-control-btn" id="yt-toggle-btn" aria-label="Play or pause music">
-      <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-        <rect x="6" y="4" width="4" height="16" rx="1"/>
-        <rect x="14" y="4" width="4" height="16" rx="1"/>
-      </svg>
-      <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="6 4 20 12 6 20 6 4"/>
-      </svg>
-    </button>
-  </aside>
-
-  <div class="yt-hidden-frame">
+  <div class="yt-hidden-frame" aria-hidden="true">
     <div id="yt-iframe-target"></div>
   </div>
 
@@ -741,7 +636,6 @@
     const CONFIG = {
       passcode: "091125",
       youtubeVideoId: "2k9b1_IOXfR",
-      trackTitle: "Wise Men",
       polaroidImageUrl: "./photo1.jpg",
       polaroidCaption: "15 months with eol",
       letterDate: "15 MONTHS TOGETHER",
@@ -769,13 +663,6 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
     document.getElementById("letter-body").textContent = CONFIG.letterBody;
     document.getElementById("letter-sign").textContent = CONFIG.letterSignature;
     document.getElementById("secret-link").href = CONFIG.secondGiftUrl;
-    document.getElementById("yt-title").textContent = CONFIG.trackTitle;
-
-    const thumbImg = document.getElementById("yt-thumb");
-    thumbImg.src = `https://img.youtube.com/vi/${CONFIG.youtubeVideoId}/hqdefault.jpg`;
-    thumbImg.onerror = () => {
-      thumbImg.src = "https://placehold.co/120x120/8F1218/FAF9F6?text=15th";
-    };
 
     const photoSlot = document.getElementById("polaroid-photo-slot");
     if (CONFIG.polaroidImageUrl) {
@@ -799,15 +686,9 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
       `;
     }
 
+    // Invisible Background YouTube Audio
     let ytPlayer = null;
-    let isPlaying = false;
-    let wantsToPlay = true;
-
-    const ytCard = document.getElementById("yt-card");
-    const ytStatus = document.getElementById("yt-status");
-    const ytToggleBtn = document.getElementById("yt-toggle-btn");
-    const iconPause = document.getElementById("icon-pause");
-    const iconPlay = document.getElementById("icon-play");
+    let audioUnlocked = false;
 
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
@@ -835,47 +716,21 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
             if (event.data === YT.PlayerState.ENDED) {
               ytPlayer.playVideo();
             }
-            updatePlayState(event.data === YT.PlayerState.PLAYING);
           }
         }
       });
     };
 
-    function updatePlayState(playing) {
-      isPlaying = playing;
-      const audible = ytPlayer && typeof ytPlayer.isMuted === "function" && !ytPlayer.isMuted();
-      iconPause.style.display = playing && audible ? "block" : "none";
-      iconPlay.style.display = playing && audible ? "none" : "block";
-      ytStatus.textContent = playing && audible ? "Playing • Looped" : "Tap anywhere for sound";
+    function unlockBackgroundAudio() {
+      if (audioUnlocked || !ytPlayer || typeof ytPlayer.unMute !== "function") return;
+      audioUnlocked = true;
+      ytPlayer.unMute();
+      ytPlayer.setVolume(85);
+      ytPlayer.playVideo();
     }
 
-    function startAudioOnGesture() {
-      if (!wantsToPlay || !ytPlayer || typeof ytPlayer.unMute !== "function") return;
-      if (ytPlayer.isMuted() || !isPlaying) {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(85);
-        ytPlayer.playVideo();
-        updatePlayState(true);
-      }
-    }
-
-    document.addEventListener("pointerdown", startAudioOnGesture, { passive: true });
-
-    ytToggleBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (!ytPlayer || typeof ytPlayer.playVideo !== "function") return;
-      if (isPlaying && !ytPlayer.isMuted()) {
-        wantsToPlay = false;
-        ytPlayer.pauseVideo();
-        updatePlayState(false);
-      } else {
-        wantsToPlay = true;
-        ytPlayer.unMute();
-        ytPlayer.setVolume(85);
-        ytPlayer.playVideo();
-        updatePlayState(true);
-      }
-    });
+    document.addEventListener("pointerdown", unlockBackgroundAudio, { passive: true });
+    document.addEventListener("keydown", unlockBackgroundAudio, { passive: true });
 
     let enteredCode = "";
     let isLockedOut = false;
@@ -1050,7 +905,6 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
     function openGiftModal(modalEl) {
       roamerState.paused = true;
       pageGifts.classList.add("blurred");
-      ytCard.classList.add("blurred");
       modalEl.classList.add("open");
       modalCloseBtn.classList.add("visible");
     }
@@ -1060,7 +914,6 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
       modalSecret.classList.remove("open");
       modalCloseBtn.classList.remove("visible");
       pageGifts.classList.remove("blurred");
-      ytCard.classList.remove("blurred");
       roamerState.paused = false;
     }
 
