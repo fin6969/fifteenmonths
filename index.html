@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15th Monthsary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson-950: #450609;
+      --crimson-900: #6E0D12;
+      --crimson-800: #93131A;
+      --crimson-700: #B81D24;
+      --rose-50: #FFF8F8;
+      --rose-100: #FDECEC;
+      --rose-200: #F9D2D5;
+      --paper: #FCFBF8;
+      --paper-edge: #EAE4D7;
+      --gold: #D4AF37;
+      --ink: #2A0A0D;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 224, 226, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(212, 175, 55, 0.12), transparent 45%),
+        linear-gradient(155deg, var(--crimson-800) 0%, var(--crimson-950) 100%);
+      color: var(--paper);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-petals span {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(253, 236, 236, 0.16);
+      font-size: clamp(12px, 2vw, 18px);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(-110dvh) rotate(320deg); opacity: 0; }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: clamp(320px, 94vw, 940px);
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: max(20px, env(safe-area-inset-top)) clamp(16px, 4vw, 40px) max(20px, env(safe-area-inset-bottom));
+    }
+
+    .view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.35s var(--ease-spring), transform 0.35s var(--ease-spring), filter 0.3s var(--ease-spring);
+    }
+
+    .view.hidden {
+      display: none;
+    }
+
+    .view.blurred {
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    #lock-view {
+      justify-content: center;
+      align-items: center;
+      gap: clamp(22px, 4vw, 56px);
+    }
+
+    @media (min-width: 740px) {
+      #lock-view {
+        flex-direction: row;
+        justify-content: space-evenly;
+      }
+    }
+
+    .polaroid-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .polaroid-card {
+      position: relative;
+      width: clamp(200px, 54vw, 310px);
+      background: var(--paper);
+      padding: clamp(12px, 2.2vw, 16px) clamp(12px, 2.2vw, 16px) clamp(16px, 2.8vw, 22px);
+      border-radius: 6px;
+      box-shadow:
+        0 24px 48px -12px rgba(25, 2, 4, 0.58),
+        0 0 0 1px rgba(255, 255, 255, 0.45);
+      transform: rotate(-2.2deg);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .washi-strip {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: clamp(92px, 26vw, 134px);
+      height: 26px;
+      background: rgba(253, 236, 236, 0.92);
+      border-inline: 1px dashed rgba(147, 19, 26, 0.32);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      z-index: 3;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #EFECE6;
+      border: 1px solid rgba(42, 10, 13, 0.1);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      text-align: center;
+      font: 700 clamp(1.45rem, 4.2vw, 1.9rem)/1.1 'Caveat', cursive;
+      color: var(--crimson-800);
+    }
+
+    .keypad-panel {
+      width: 100%;
+      max-width: clamp(270px, 84vw, 370px);
+      background: rgba(255, 248, 248, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 248, 248, 0.22);
+      border-radius: 24px;
+      padding: clamp(20px, 4vw, 30px) clamp(16px, 3.5vw, 26px);
+      box-shadow: 0 24px 48px -12px rgba(25, 2, 4, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .panel-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(253, 236, 236, 0.78);
+    }
+
+    .panel-prompt {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 4vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .passcode-hint {
+      margin-top: -8px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: rgba(253, 236, 236, 0.34);
+      user-select: none;
+    }
+
+    .passcode-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: clamp(6px, 1.8vw, 10px);
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .passcode-row.shake {
+      animation: shake 0.34s var(--ease-spring);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      22%, 78% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+    }
+
+    .digit-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1.5px solid rgba(252, 251, 248, 0.55);
+      background: rgba(69, 6, 9, 0.42);
+      display: grid;
+      place-items: center;
+      font: 600 clamp(1.15rem, 3.4vw, 1.45rem) 'JetBrains Mono', monospace;
+      color: var(--paper);
+      transition: all 0.18s var(--ease-spring);
+    }
+
+    .digit-slot.filled {
+      background: rgba(252, 251, 248, 0.22);
+      border-color: var(--paper);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .digit-slot.error {
+      border-color: #FF9AA0;
+      background: #520408;
+      color: #FFD6D8;
+    }
+
+    .status-line {
+      min-height: 18px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #FFD6D8;
+      opacity: 0;
+      transition: opacity 0.2s var(--ease-spring);
+    }
+
+    .status-line.visible {
+      opacity: 1;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(10px, 2.4vw, 14px) clamp(12px, 3vw, 18px);
+      width: min(260px, 100%);
+    }
+
+    .pad-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--rose-100) 100%);
+      color: var(--crimson-800);
+      font: 600 clamp(1.2rem, 3.6vw, 1.45rem) 'JetBrains Mono', monospace;
+      box-shadow: 0 6px 14px rgba(38, 3, 5, 0.28);
+      cursor: pointer;
+      transition: transform 0.14s var(--ease-spring), background 0.14s, box-shadow 0.14s;
+    }
+
+    .pad-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(38, 3, 5, 0.34);
+    }
+
+    .pad-btn:active {
+      transform: scale(0.91);
+      background: var(--rose-200);
+      box-shadow: 0 2px 6px rgba(38, 3, 5, 0.25);
+    }
+
+    .pad-btn.util {
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      background: rgba(253, 236, 236, 0.85);
+      color: var(--crimson-900);
+    }
+
+    #gifts-view {
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .gifts-topbar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(252, 251, 248, 0.24);
+      position: relative;
+    }
+
+    .gifts-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(252, 251, 248, 0.12);
+      border: 1px solid rgba(252, 251, 248, 0.24);
+      margin-bottom: 8px;
+    }
+
+    .gifts-topbar h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.85rem, 5.5vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .gifts-topbar p {
+      margin-top: 6px;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      color: rgba(253, 236, 236, 0.86);
+    }
+
+    .arena {
+      position: relative;
+      flex: 1;
+      min-height: clamp(360px, 62dvh, 560px);
+      width: 100%;
+      border-radius: 24px;
+      background: rgba(69, 6, 9, 0.28);
+      border: 1px solid rgba(252, 251, 248, 0.16);
+      box-shadow: inset 0 2px 20px rgba(25, 2, 4, 0.35);
+      overflow: hidden;
+    }
+
+    .envelope-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(230px, 68%, 390px);
+      height: clamp(210px, 54%, 310px);
+      background: linear-gradient(165deg, var(--paper) 0%, #F4EFE6 100%);
+      color: var(--crimson-800);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      box-shadow:
+        0 24px 48px -12px rgba(25, 2, 4, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      z-index: 2;
+      transition: transform 0.26s var(--ease-spring), box-shadow 0.26s var(--ease-spring);
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(147, 19, 26, 0.22);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    .envelope-card:hover {
+      transform: translate(-50%, -52%) scale(1.02);
+      box-shadow: 0 30px 56px -10px rgba(25, 2, 4, 0.65);
+    }
+
+    .envelope-card:active {
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+
+    .wax-seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #D92630, var(--crimson-900));
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 6px 14px rgba(110, 13, 18, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .envelope-title {
+      font: 600 clamp(1.15rem, 3.6vw, 1.45rem) 'JetBrains Mono', monospace;
+      letter-spacing: 0.3em;
+      padding-left: 0.3em;
+    }
+
+    .envelope-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(147, 19, 26, 0.76);
+    }
+
+    .roamer-gift {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: clamp(66px, 16vw, 82px);
+      height: clamp(66px, 16vw, 82px);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--rose-100) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      color: var(--crimson-800);
+      box-shadow: 0 12px 24px rgba(25, 2, 4, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      will-change: transform;
+      z-index: 3;
+      transition: background 0.18s;
+    }
+
+    .roamer-gift:active {
+      background: var(--rose-200);
+    }
+
+    .roamer-gift span {
+      font: 600 0.65rem 'JetBrains Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 4, 7, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px clamp(16px, 5vw, 32px) 92px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-spring);
+      z-index: 40;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: clamp(300px, 90vw, 560px);
+      border-radius: 20px;
+      box-shadow: 0 28px 60px rgba(18, 2, 3, 0.65);
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-sheet {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--paper-edge);
+      padding: clamp(24px, 4.5vw, 36px);
+      max-height: 76dvh;
+      overflow-y: auto;
+    }
+
+    .sheet-kicker {
+      font: 600 0.72rem 'JetBrains Mono', monospace;
+      letter-spacing: 0.14em;
+      color: var(--crimson-800);
+      margin-bottom: 8px;
+    }
+
+    .sheet-heading {
+      font: 700 clamp(1.9rem, 5vw, 2.45rem)/1.1 'Caveat', cursive;
+      color: var(--crimson-800);
+      margin-bottom: 16px;
+    }
+
+    .sheet-body {
+      font-size: clamp(0.95rem, 2.6vw, 1.0625rem);
+      line-height: 1.72;
+      color: #27272A;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .sheet-sign {
+      margin-top: 22px;
+      font: 700 clamp(1.55rem, 4.5vw, 1.9rem) 'Caveat', cursive;
+      color: var(--crimson-800);
+    }
+
+    .secret-sheet {
+      background: var(--paper);
+      color: var(--ink);
+      padding: clamp(28px, 5vw, 40px) 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .secret-sheet h2 {
+      font-size: clamp(1.25rem, 3.8vw, 1.55rem);
+      font-weight: 700;
+    }
+
+    .secret-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--crimson-700) 0%, var(--crimson-900) 100%);
+      color: var(--paper);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(110, 13, 18, 0.35);
+      transition: transform 0.16s var(--ease-spring);
+    }
+
+    .secret-cta:active {
+      transform: scale(0.96);
+    }
+
+    .back-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 24px);
+      width: calc(100% - 32px);
+      max-width: clamp(280px, 88vw, 520px);
+      height: 50px;
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--crimson-800);
+      border: 1px solid rgba(147, 19, 26, 0.25);
+      box-shadow: 0 12px 28px rgba(18, 2, 3, 0.45);
+      font: 700 0.95rem 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease-spring);
+      z-index: 60;
+    }
+
+    .back-bar.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .back-bar:active {
+      transform: translate(-50%, 0) scale(0.98);
+      background: var(--rose-100);
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgm" src="./canthelp.mp3" autoplay loop preload="auto"></audio>
+
+  <div class="ambient-petals" id="petals" aria-hidden="true"></div>
+
+  <main class="shell">
+    <section id="lock-view" class="view" aria-label="Passcode Lock Screen">
+      <div class="polaroid-stage">
+        <div class="polaroid-card">
+          <div class="washi-strip" id="washi"></div>
+          <div class="photo-frame" id="photo-frame">
+            <img id="polaroid-img" src="./photo1.jpg" alt="15 months with eol">
+          </div>
+          <p class="polaroid-caption">15 months with eol</p>
+        </div>
+      </div>
+
+      <div class="keypad-panel">
+        <span class="panel-kicker">Private Archive</span>
+        <h2 class="panel-prompt">Enter passcode</h2>
+        <p class="passcode-hint">date that i courted you :3</p>
+        <div class="passcode-row" id="passcode-row" role="status" aria-label="6-digit passcode">
+          <div class="digit-slot"></div>
+          <div class="digit-slot"></div>
+          <div class="digit-slot"></div>
+          <div class="digit-slot"></div>
+          <div class="digit-slot"></div>
+          <div class="digit-slot"></div>
+        </div>
+        <p class="status-line" id="status-line">Incorrect passcode. Try again.</p>
+        <div class="keypad-grid" id="keypad"></div>
+      </div>
+    </section>
+
+    <section id="gifts-view" class="view hidden" aria-label="Monthsary Gifts">
+      <header class="gifts-topbar">
+        <span class="gifts-badge">15 Months Together</span>
+        <h1>Happy 15th Monthsary</h1>
+        <p>Pick a gift</p>
+      </header>
+
+      <div class="arena" id="arena">
+        <button type="button" class="envelope-card" id="btn-letter">
+          <div class="wax-seal" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <span class="envelope-title">L E T T E R</span>
+          <span class="envelope-sub">Tap to open</span>
+        </button>
+
+        <button type="button" class="roamer-gift" id="btn-roamer" aria-label="Second gift">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+          <span>GIFT 2</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modal-letter" role="dialog" aria-modal="true">
+    <article class="modal-box letter-sheet">
+      <p class="sheet-kicker">15 MONTHS TOGETHER</p>
+      <h2 class="sheet-heading">My baby piggy,</h2>
+      <div class="sheet-body" id="letter-body"></div>
+      <p class="sheet-sign">daddy fin</p>
+    </article>
+  </div>
+
+  <div class="modal-overlay" id="modal-secret" role="dialog" aria-modal="true">
+    <div class="modal-box secret-sheet">
+      <h2>for YOUR 👀 only 😼</h2>
+      <a class="secret-cta" id="secret-link" href="#" target="_blank" rel="noopener">Sure, honey 🫦</a>
+    </div>
+  </div>
+
+  <button type="button" class="back-bar" id="btn-back">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    <span>Back to gifts</span>
+  </button>
+
+  <script>
+    const VAULT = {
+      salt: "Lm8HXCaFsuV8ZSgz6Zi5rg==",
+      iv: "Yg4JwY6sK7QN1tw3",
+      ct: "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",
+      iter: 250000
+    };
+
+    const $ = id => document.getElementById(id);
+    const bgm = $("bgm");
+
+    const b64ToBytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+    async function unlockVault(pin) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(pin),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(VAULT.salt),
+          iterations: VAULT.iter,
+          hash: "SHA-256"
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuffer = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(VAULT.iv) },
+        aesKey,
+        b64ToBytes(VAULT.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuffer));
+    }
+
+    $("polaroid-img").addEventListener("error", function () {
+      $("photo-frame").innerHTML = '<svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" fill="#F4ECE8"/><text x="100" y="105" text-anchor="middle" fill="#93131A" font-family="monospace" font-size="12">photo1.jpg</text></svg>';
+    });
+
+    const startAudio = () => {
+      bgm.play().then(() => {
+        document.removeEventListener("pointerdown", startAudio);
+        document.removeEventListener("keydown", startAudio);
+      }).catch(() => {});
+    };
+    startAudio();
+    document.addEventListener("pointerdown", startAudio, { passive: true });
+    document.addEventListener("keydown", startAudio, { passive: true });
+
+    $("petals").innerHTML = Array.from({ length: 12 }, (_, i) => {
+      const left = (i * 8.3 + 4) % 98;
+      const dur = 11 + (i % 5) * 2.4;
+      const delay = -(i * 1.7);
+      return `<span style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;">♥</span>`;
+    }).join("");
+
+    $("washi").innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="#93131A"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'.repeat(4);
+    $("keypad").innerHTML = ["1","2","3","4","5","6","7","8","9","*","0","#"]
+      .map(k => `<button type="button" class="pad-btn${isNaN(k) ? " util" : ""}" data-k="${k}">${k}</button>`).join("");
+
+    let code = "", locked = false;
+    const slots = [...$("passcode-row").children];
+    const renderSlots = () => slots.forEach((s, i) => {
+      s.textContent = i < code.length ? "*" : "";
+      s.classList.toggle("filled", i < code.length);
+    });
+
+    $("keypad").onclick = async e => {
+      const btn = e.target.closest(".pad-btn");
+      if (!btn || locked) return;
+      const k = btn.dataset.k;
+      $("status-line").classList.remove("visible");
+
+      if (k === "*") code = "";
+      else if (k === "#") code = code.slice(0, -1);
+      else if (code.length < 6) code += k;
+      renderSlots();
+
+      if (code.length === 6) {
+        locked = true;
+        try {
+          const data = await unlockVault(code);
+          $("letter-body").textContent = data.letter;
+          $("secret-link").href = data.url;
+          bgm.play().catch(() => {});
+          $("lock-view").classList.add("hidden");
+          $("gifts-view").classList.remove("hidden");
+          requestAnimationFrame(stepRoamer);
+        } catch (_) {
+          $("passcode-row").classList.add("shake");
+          slots.forEach(s => s.classList.add("error"));
+          $("status-line").classList.add("visible");
+          setTimeout(() => {
+            $("passcode-row").classList.remove("shake");
+            slots.forEach(s => s.classList.remove("error"));
+            code = "";
+            renderSlots();
+            locked = false;
+          }, 620);
+        }
+      }
+    };
+
+    let rx = 14, ry = 14, vx = 1.4, vy = 1.2, paused = false;
+    function stepRoamer() {
+      if (!paused) {
+        const a = $("arena").getBoundingClientRect();
+        const l = $("btn-letter").getBoundingClientRect();
+        const w = $("btn-roamer").offsetWidth;
+        const h = $("btn-roamer").offsetHeight;
+        const maxX = Math.max(0, a.width - w);
+        const maxY = Math.max(0, a.height - h);
+        const obs = {
+          L: l.left - a.left - 8,
+          R: l.right - a.left + 8,
+          T: l.top - a.top - 8,
+          B: l.bottom - a.top + 8
+        };
+
+        rx += vx;
+        ry += vy;
+        if (rx <= 0 || rx >= maxX) { rx = Math.max(0, Math.min(maxX, rx)); vx *= -1; }
+        if (ry <= 0 || ry >= maxY) { ry = Math.max(0, Math.min(maxY, ry)); vy *= -1; }
+
+        if (rx + w > obs.L && rx < obs.R && ry + h > obs.T && ry < obs.B) {
+          const d = [rx + w - obs.L, obs.R - rx, ry + h - obs.T, obs.B - ry];
+          const m = Math.min(...d);
+          if (m === d[0]) { rx = obs.L - w; vx = -Math.abs(vx); }
+          else if (m === d[1]) { rx = obs.R; vx = Math.abs(vx); }
+          else if (m === d[2]) { ry = obs.T - h; vy = -Math.abs(vy); }
+          else { ry = obs.B; vy = Math.abs(vy); }
+        }
+        $("btn-roamer").style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      }
+      requestAnimationFrame(stepRoamer);
+    }
+
+    const openModal = id => {
+      paused = true;
+      $("gifts-view").classList.add("blurred");
+      $(id).classList.add("open");
+      $("btn-back").classList.add("visible");
+    };
+
+    $("btn-letter").onclick = () => openModal("modal-letter");
+    $("btn-roamer").onclick = () => openModal("modal-secret");
+    $("btn-back").onclick = () => {
+      ["modal-letter", "modal-secret"].forEach(id => $(id).classList.remove("open"));
+      $("btn-back").classList.remove("visible");
+      $("gifts-view").classList.remove("blurred");
+      paused = false;
+    };
+  </script>
+</body>
+</html>
