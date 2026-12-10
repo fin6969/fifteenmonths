@@ -69,7 +69,6 @@
       pointer-events: none;
     }
 
-    /* Page 1: Lock Screen */
     #page-lock {
       justify-content: space-between;
       align-items: center;
@@ -248,7 +247,6 @@
       background-color: rgba(253, 236, 236, 0.88);
     }
 
-    /* Page 2: Two Gifts */
     #page-gifts {
       padding: max(20px, env(safe-area-inset-top)) 18px 14px;
     }
@@ -281,7 +279,6 @@
       overflow: hidden;
     }
 
-    /* 1st Gift: Largest element */
     .gift-letter {
       position: absolute;
       top: 50%;
@@ -338,7 +335,6 @@
       color: rgba(158, 20, 26, 0.72);
     }
 
-    /* 2nd Gift: Roaming clickable gift */
     .gift-roamer {
       position: absolute;
       top: 0;
@@ -376,7 +372,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -414,7 +409,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* 1st Gift Letter Modal */
     .letter-modal-card {
       padding: 24px 22px;
       max-height: 72dvh;
@@ -443,6 +437,7 @@
       line-height: 1.65;
       color: #27272A;
       white-space: pre-line;
+      overflow-wrap: break-word;
     }
 
     .letter-modal-sign {
@@ -453,7 +448,6 @@
       color: var(--crimson-ink);
     }
 
-    /* 2nd Gift Rectangular White Box */
     .secret-modal-card {
       padding: 32px 24px;
       border-radius: 12px;
@@ -489,7 +483,6 @@
       background-color: var(--crimson-deep);
     }
 
-    /* Bottom Close Button when either gift modal is open */
     .modal-close-bar {
       position: fixed;
       left: 50%;
@@ -527,53 +520,25 @@
       transform: translate(-50%, 0) scale(0.98);
     }
 
-    /* YouTube Morphing Popup -> Docked Bottom Player */
+    /* Docked Bottom Player (No blocking popup) */
     .yt-player-card {
       position: fixed;
       left: 50%;
-      z-index: 30;
-      background-color: #161112;
-      color: var(--paper);
-      border: 1px solid rgba(250, 249, 246, 0.22);
-      overflow: hidden;
-      transition:
-        top 340ms var(--ease-crisp),
-        bottom 340ms var(--ease-crisp),
-        width 340ms var(--ease-crisp),
-        height 340ms var(--ease-crisp),
-        border-radius 340ms var(--ease-crisp),
-        transform 340ms var(--ease-crisp),
-        filter 260ms var(--ease-crisp);
-    }
-
-    .yt-player-card.popup {
-      top: 50%;
-      bottom: auto;
-      transform: translate(-50%, -50%);
-      width: min(296px, 82vw);
-      height: 238px;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .yt-player-card.docked {
-      top: auto;
       bottom: 0;
       transform: translate(-50%, 0);
       width: 100%;
       max-width: 430px;
       height: 64px;
-      border-radius: 0;
-      border-left: none;
-      border-right: none;
-      border-bottom: none;
+      z-index: 30;
+      background-color: #161112;
+      color: var(--paper);
       border-top: 1px solid rgba(250, 249, 246, 0.22);
       display: flex;
       flex-direction: row;
       align-items: center;
       padding: 0 14px;
       gap: 12px;
+      transition: filter 260ms var(--ease-crisp);
     }
 
     .yt-player-card.blurred {
@@ -582,24 +547,13 @@
     }
 
     .yt-thumb-box {
-      position: relative;
-      background-color: #271D1E;
-      overflow: hidden;
-      flex-shrink: 0;
-      transition: width 340ms var(--ease-crisp), height 340ms var(--ease-crisp), border-radius 340ms var(--ease-crisp);
-    }
-
-    .yt-player-card.popup .yt-thumb-box {
-      width: 100%;
-      height: 166px;
-      border-radius: 0;
-    }
-
-    .yt-player-card.docked .yt-thumb-box {
       width: 44px;
       height: 44px;
       border-radius: 8px;
       border: 1px solid rgba(250, 249, 246, 0.16);
+      background-color: #271D1E;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .yt-thumb-box img {
@@ -615,10 +569,6 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-    }
-
-    .yt-player-card.popup .yt-meta {
-      padding: 10px 14px;
     }
 
     .yt-title {
@@ -652,10 +602,6 @@
       transition: background-color 160ms var(--ease-crisp), transform 140ms var(--ease-crisp);
     }
 
-    .yt-player-card.popup .yt-control-btn {
-      display: none;
-    }
-
     .yt-control-btn:active {
       transform: scale(0.92);
       background-color: rgba(250, 249, 246, 0.2);
@@ -663,18 +609,18 @@
 
     .yt-hidden-frame {
       position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0.01;
+      width: 2px;
+      height: 2px;
+      opacity: 0.001;
       pointer-events: none;
       bottom: 0;
       left: 0;
+      z-index: -1;
     }
   </style>
 </head>
 <body>
   <main class="app-shell">
-    <!-- Page 1: Passcode Lock Screen -->
     <section id="page-lock" class="page" aria-label="Passcode Lock Screen">
       <div class="polaroid-wrap">
         <div class="washi-tape" aria-hidden="true">
@@ -716,7 +662,6 @@
       </div>
     </section>
 
-    <!-- Page 2: Two Gifts Selection -->
     <section id="page-gifts" class="page hidden" aria-label="Monthsary Gifts">
       <header class="gifts-header">
         <h1>Happy 15th Monthsary</h1>
@@ -724,7 +669,6 @@
       </header>
 
       <div class="playground" id="playground">
-        <!-- 1st Gift: Largest gift labeled L E T T E R -->
         <button type="button" class="gift-letter" id="gift-letter-btn">
           <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -734,7 +678,6 @@
           <span class="letter-sub">Tap to read</span>
         </button>
 
-        <!-- 2nd Gift: Moving gift -->
         <button type="button" class="gift-roamer" id="gift-roamer-btn" aria-label="Second gift">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="8" width="18" height="4" rx="1"/>
@@ -748,7 +691,6 @@
     </section>
   </main>
 
-  <!-- 1st Gift Modal -->
   <div class="modal-backdrop" id="modal-letter" role="dialog" aria-modal="true" aria-labelledby="letter-modal-heading">
     <article class="modal-card letter-modal-card">
       <p class="letter-modal-date" id="letter-date"></p>
@@ -758,7 +700,6 @@
     </article>
   </div>
 
-  <!-- 2nd Gift Modal -->
   <div class="modal-backdrop" id="modal-secret" role="dialog" aria-modal="true" aria-labelledby="secret-modal-heading">
     <div class="modal-card secret-modal-card">
       <p class="secret-title" id="secret-modal-heading">for YOUR 👀 only 😼</p>
@@ -766,7 +707,6 @@
     </div>
   </div>
 
-  <!-- Fixed Bottom Close Button for Active Gift Modal -->
   <button type="button" class="modal-close-bar" id="modal-close-btn">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="m15 18-6-6 6-6"/>
@@ -774,21 +714,20 @@
     <span>Back to gifts</span>
   </button>
 
-  <!-- Autoplay YouTube Popup -> Docked Bottom Player -->
-  <aside class="yt-player-card popup" id="yt-card" aria-label="Music player">
+  <aside class="yt-player-card" id="yt-card" aria-label="Music player">
     <div class="yt-thumb-box">
       <img id="yt-thumb" alt="Track preview">
     </div>
     <div class="yt-meta">
       <p class="yt-title" id="yt-title"></p>
-      <p class="yt-status" id="yt-status">Playing track...</p>
+      <p class="yt-status" id="yt-status">Tap anywhere to play</p>
     </div>
     <button type="button" class="yt-control-btn" id="yt-toggle-btn" aria-label="Play or pause music">
-      <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
         <rect x="6" y="4" width="4" height="16" rx="1"/>
         <rect x="14" y="4" width="4" height="16" rx="1"/>
       </svg>
-      <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="6 4 20 12 6 20 6 4"/>
       </svg>
     </button>
@@ -801,7 +740,7 @@
   <script>
     const CONFIG = {
       passcode: "091125",
-      youtubeVideoId: "2k9b1_IOXfRkI17j",
+      youtubeVideoId: "2k9b1_IOXfR",
       trackTitle: "Wise Men",
       polaroidImageUrl: "./photo1.jpg",
       polaroidCaption: "15 months with eol",
@@ -819,14 +758,11 @@ so grateful to have you as my hot, cute, and sexy wife 😋. i may not have many
 
 i know this may not be long and enough ang gifts ko simo, my malditang baby baboy :3 but please remember that you are loved by a boy who felt unloved until you came to his life. happy na happy siya sa imo for every achievements and for the memories you two made; and it's us darling.
 
-again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOOOOOOOVVVVVVVVEEEEEEEEEEEYOOOOOOOUUUUUUUUUSSSSSSSOOOSOSOSOOOOOMMUMUUUUCHHHHHHHHHHBABBBBYYYYYYYEOLLLLLLLLLKKKOOOOOOOOO MWMAMWMAMWWWWMWMWMWMWMAMWMWMWAMMWWMWMAMWMAMAMWMAMWMAMWMAMWAMWMAMWMWMWAMWMAMWMAMWMAAA >< lovelove ka ni daddy ha? let's make out for your exam present 😘🤍
-
-`,
+again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOOOOOOOVVVVVVVVEEEEEEEEEEEYOOOOOOOUUUUUUUUUSSSSSSSOOOSOSOSOOOOOMMUMUUUUCHHHHHHHHHHBABBBBYYYYYYYEOLLLLLLLLLKKKOOOOOOOOO MWMAMWMAMWWWWMWMWMWMWMAMWMWMWAMMWWMWMAMWMAMAMWMAMWMAMWMAMWAMWMAMWMWMWAMWMAMWMAMWMAAA >< lovelove ka ni daddy ha? let's make out for your exam present 😘🤍`,
       letterSignature: "daddy fin",
       secondGiftUrl: "https://photos.app.goo.gl/rGyJiP3diakCagwg7"
     };
 
-    // Hydrate editable content
     document.getElementById("polaroid-caption").textContent = CONFIG.polaroidCaption;
     document.getElementById("letter-date").textContent = CONFIG.letterDate;
     document.getElementById("letter-modal-heading").textContent = CONFIG.letterHeading;
@@ -838,7 +774,7 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
     const thumbImg = document.getElementById("yt-thumb");
     thumbImg.src = `https://img.youtube.com/vi/${CONFIG.youtubeVideoId}/hqdefault.jpg`;
     thumbImg.onerror = () => {
-      thumbImg.src = "https://placehold.co/320x180/8F1218/FAF9F6?text=15th+Monthsary";
+      thumbImg.src = "https://placehold.co/120x120/8F1218/FAF9F6?text=15th";
     };
 
     const photoSlot = document.getElementById("polaroid-photo-slot");
@@ -863,21 +799,15 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
       `;
     }
 
-    // YouTube IFrame API setup & 3-second morph to bottom docked player
     let ytPlayer = null;
     let isPlaying = false;
-    let hasUnmutedOnGesture = false;
+    let wantsToPlay = true;
 
     const ytCard = document.getElementById("yt-card");
     const ytStatus = document.getElementById("yt-status");
     const ytToggleBtn = document.getElementById("yt-toggle-btn");
     const iconPause = document.getElementById("icon-pause");
     const iconPlay = document.getElementById("icon-play");
-
-    setTimeout(() => {
-      ytCard.classList.remove("popup");
-      ytCard.classList.add("docked");
-    }, 3000);
 
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
@@ -900,7 +830,6 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
           onReady: (event) => {
             event.target.mute();
             event.target.playVideo();
-            updatePlayState(true);
           },
           onStateChange: (event) => {
             if (event.data === YT.PlayerState.ENDED) {
@@ -914,37 +843,40 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
 
     function updatePlayState(playing) {
       isPlaying = playing;
-      iconPause.style.display = playing ? "block" : "none";
-      iconPlay.style.display = playing ? "none" : "block";
-      ytStatus.textContent = playing
-        ? (hasUnmutedOnGesture ? "Playing • Looped" : "Tap anywhere for sound")
-        : "Paused";
+      const audible = ytPlayer && typeof ytPlayer.isMuted === "function" && !ytPlayer.isMuted();
+      iconPause.style.display = playing && audible ? "block" : "none";
+      iconPlay.style.display = playing && audible ? "none" : "block";
+      ytStatus.textContent = playing && audible ? "Playing • Looped" : "Tap anywhere for sound";
     }
 
-    function unlockAudioOnFirstTap() {
-      if (hasUnmutedOnGesture || !ytPlayer || typeof ytPlayer.unMute !== "function") return;
-      hasUnmutedOnGesture = true;
-      ytPlayer.unMute();
-      ytPlayer.setVolume(85);
-      ytPlayer.playVideo();
-      updatePlayState(true);
+    function startAudioOnGesture() {
+      if (!wantsToPlay || !ytPlayer || typeof ytPlayer.unMute !== "function") return;
+      if (ytPlayer.isMuted() || !isPlaying) {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(85);
+        ytPlayer.playVideo();
+        updatePlayState(true);
+      }
     }
 
-    document.addEventListener("pointerdown", unlockAudioOnFirstTap, { passive: true });
+    document.addEventListener("pointerdown", startAudioOnGesture, { passive: true });
 
     ytToggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (!ytPlayer) return;
-      if (isPlaying) {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== "function") return;
+      if (isPlaying && !ytPlayer.isMuted()) {
+        wantsToPlay = false;
         ytPlayer.pauseVideo();
+        updatePlayState(false);
       } else {
+        wantsToPlay = true;
         ytPlayer.unMute();
-        hasUnmutedOnGesture = true;
+        ytPlayer.setVolume(85);
         ytPlayer.playVideo();
+        updatePlayState(true);
       }
     });
 
-    // Page 1: 6-Digit Passcode Logic
     let enteredCode = "";
     let isLockedOut = false;
 
@@ -1021,7 +953,6 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
       handleDigitInput(btn.dataset.key);
     });
 
-    // Page 2: Two Gifts & Boundary-Aware Roaming 2nd Gift
     const playground = document.getElementById("playground");
     const giftLetterBtn = document.getElementById("gift-letter-btn");
     const giftRoamerBtn = document.getElementById("gift-roamer-btn");
@@ -1056,7 +987,6 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
         const maxX = Math.max(0, playRect.width - roamerW);
         const maxY = Math.max(0, playRect.height - roamerH);
 
-        // Obstacle rectangle relative to playground with 8px safety margin
         const pad = 8;
         const obs = {
           left: letterRect.left - playRect.left - pad,
@@ -1084,7 +1014,6 @@ again, happy 15th momot, BABYYYYY EOLLLLLLLL!!!! IIIIIIIIIIIIIIIIILLLLLLLLLLLOOO
           roamerState.vy = -Math.abs(roamerState.vy);
         }
 
-        // Check collision against 1st Gift bounding box
         const overlapsX = nextX + roamerW > obs.left && nextX < obs.right;
         const overlapsY = nextY + roamerH > obs.top && nextY < obs.bottom;
 
